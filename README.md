@@ -1,1 +1,1 @@
-# kvizjatek
+# kviz
