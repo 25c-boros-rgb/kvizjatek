@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kvízjáték</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--accent:#4f46e5;--ok:#16a34a;--bad:#dc2626;--line:#d9deea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c2030;--text:#eceff7;--muted:#9aa3b8;--accent:#818cf8;--ok:#4ade80;--bad:#f87171;--line:#2d3348;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c2030;--text:#eceff7;--muted:#9aa3b8;--accent:#818cf8;--ok:#4ade80;--bad:#f87171;--line:#2d3348;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;width:100%;max-width:560px}
+h1{margin:0 0 8px;font-size:1.6rem}
+p{color:var(--muted);line-height:1.5}
+.top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
+h2{font-size:1.25rem;margin:0 0 16px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+.btn[hidden]{display:none}
+.big{font-size:3rem;font-weight:700;margin:8px 0;color:var(--accent)}
+.hidden{display:none}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="start" class="center">
+    <h1>Kvízjáték</h1>
+    <p>10 kérdés, kérdésenként 4 válaszlehetőség. Válaszolj helyesen, és gyűjts minél több pontot!</p>
+    <button class="btn" id="startBtn">Kezdés</button>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="top"><span id="counter"></span><span id="score"></span></div>
+    <div class="bar"><div id="progress"></div></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <button class="btn" id="nextBtn" hidden>Következő</button>
+  </section>
+
+  <section id="result" class="center hidden">
+    <h1>Eredményed</h1>
+    <div class="big" id="finalScore"></div>
+    <p id="message"></p>
+    <button class="btn" id="restartBtn">Újrakezdés</button>
+  </section>
+</main>
+
+<script>
+const questions = [
+  {q:"Mi Magyarország fővárosa?", a:["Debrecen","Budapest","Szeged","Győr"], c:1},
+  {q:"Melyik folyó folyik át Budapesten?", a:["Tisza","Dráva","Duna","Rába"], c:2},
+  {q:"Melyik Közép-Európa legnagyobb tava?", a:["Balaton","Tisza-tó","Velencei-tó","Fertő-tó"], c:0},
+  {q:"Hány bolygó kering a Nap körül a Naprendszerben?", a:["7","8","9","10"], c:1},
+  {q:"Ki írta az Egri csillagok című regényt?", a:["Jókai Mór","Mikszáth Kálmán","Gárdonyi Géza","Móricz Zsigmond"], c:2},
+  {q:"Mi a víz kémiai képlete?", a:["CO₂","O₂","NaCl","H₂O"], c:3},
+  {q:"Ki találta fel a bűvös kockát?", a:["Rubik Ernő","Neumann János","Bolyai János","Szent-Györgyi Albert"], c:0},
+  {q:"Ki festette a Mona Lisát?", a:["Michelangelo","Raffaello","Leonardo da Vinci","Rembrandt"], c:2},
+  {q:"Melyik a világ legnagyobb óceánja?", a:["Atlanti-óceán","Indiai-óceán","Jeges-tenger","Csendes-óceán"], c:3},
+  {q:"Hány játékos van egy csapatból egyszerre a pályán egy labdarúgó-mérkőzésen?", a:["9","10","11","12"], c:2}
+];
+
+const $ = id => document.getElementById(id);
+let order, current, score, answered;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function show(id){
+  ["start","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+}
+function startQuiz(){
+  order = shuffle(questions);
+  current = 0; score = 0;
+  show("quiz");
+  render();
+}
+function render(){
+  answered = false;
+  const item = order[current];
+  $("counter").textContent = (current+1) + ". kérdés / " + order.length;
+  $("score").textContent = "Pontszám: " + score;
+  $("progress").style.width = (current/order.length*100) + "%";
+  $("question").textContent = item.q;
+  $("nextBtn").hidden = true;
+  $("nextBtn").textContent = current === order.length-1 ? "Eredmény" : "Következő";
+  const box = $("options");
+  box.innerHTML = "";
+  item.a.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = text;
+    b.addEventListener("click", () => choose(i));
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  if(answered) return;
+  answered = true;
+  const item = order[current];
+  const btns = $("options").children;
+  for(let k=0;k<btns.length;k++){
+    btns[k].disabled = true;
+    if(k === item.c) btns[k].classList.add("ok");
+  }
+  if(i === item.c){ score++; }
+  else { btns[i].classList.add("bad"); }
+  $("score").textContent = "Pontszám: " + score;
+  $("nextBtn").hidden = false;
+}
+function next(){
+  current++;
+  if(current < order.length){ render(); } else { finish(); }
+}
+function finish(){
+  show("result");
+  const total = order.length;
+  $("finalScore").textContent = score + " / " + total;
+  const pct = score/total;
+  let msg;
+  if(pct === 1) msg = "Tökéletes! Minden kérdésre jól válaszoltál.";
+  else if(pct >= 0.7) msg = "Szép munka! Nagyon jól teljesítettél.";
+  else if(pct >= 0.4) msg = "Nem rossz, de van még hova fejlődni.";
+  else msg = "Ne add fel, próbáld újra!";
+  $("message").textContent = msg + " (" + Math.round(pct*100) + "%)";
+}
+
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", next);
+$("restartBtn").addEventListener("click", startQuiz);
+</script>
+</body>
+</html>
