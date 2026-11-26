@@ -67,6 +67,7 @@ kviz-jatek/
 - Helyes válasz esetén a pontszám növekszik.
 - A ciklus végén a program kiírja az eredményt.
 ## Készítette
- 
+ Saint Csaba
+ Boros Balazs
 
  
