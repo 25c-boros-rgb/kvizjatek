@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kvíz</title>
+
+    <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    p {
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    input[type="radio"] {
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 8px 6px 0;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    label {
+      display: inline-block;
+      vertical-align: middle;
+      width: calc(100% - 28px);
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-sizing: border-box;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    label:hover {
+      background-color: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 12px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #result {
+      text-align: center;
+      margin-top: 20px;
+      color: #111827;
+    }
+  </style>
+
+</head>
+<body>
+    <form id="useform">
+        <p>Mit jelent a HTML rövidítés?</p>
+        <input type="radio" id="q1a" name="q1" value="a" >
+        <label for="q1a">A) HyperText Markup Language</label>
+        <input type="radio" id="q1b" name="q1" value="b" >
+        <label for="q1b">B) High-Level Text Management Language</label>
+        <input type="radio" id="q1c" name="q1" value="c" >
+        <label for="q1c">C) Hyperlink and Text Multimedia Language</label>
+        <input type="radio" id="q1d" name="q1" value="d" >
+        <label for="q1d">D) Home Tool Markup Language</label>
+        <br>
+
+        <p>2. Melyik deklarációval kell kezdeni egy modern HTML5 dokumentumot?</p>
+        <input type="radio" id="q2a" name="q2" value="a" >
+        <label for="q2a">A) < !HTML5></label>
+        <input type="radio" id="q2b" name="q2" value="b" >
+        <label for="q2b">B) < !DOCTYPE html></label>
+        <input type="radio" id="q2c" name="q2" value="c" >
+        <label for="q2c">C) < doctype="html5"></doctype></label>
+        <input type="radio" id="q2d" name="q2" value="d" >
+        <label for="q2d">D) < html version="5"></html></label>
+        <br>
+
+        <p>3. Melyik elembe kerülnek az oldal metaadatai (például a < title> vagy a < meta> címkék), amelyek nem közvetlenül az oldal tartalmi részén jelennek meg?</p>
+        <input type="radio" id="q3a" name="q3" value="a" >
+        <label for="q3a">A) < body></label>
+        <input type="radio" id="q3b" name="q3" value="b" >
+        <label for="q3b">B) < header></label>
+        <input type="radio" id="q3c" name="q3" value="c" >
+        <label for="q3c">C) < head></label>
+        <input type="radio" id="q3d" name="q3" value="d" >
+        <label for="q3d">D) < meta></label>
+        <br>
+
+        <p>4. Melyik címkével hozunk létre hiperhivatkozást (linket)?</p>
+        <input type="radio" id="q4a" name="q4" value="a" >
+        <label for="q4a">A) < link></label>
+        <input type="radio" id="q4b" name="q4" value="b" >
+        <label for="q4b">B) < href></label>
+        <input type="radio" id="q4c" name="q4" value="c" >
+        <label for="q4c">C) < a></label>
+        <input type="radio" id="q4d" name="q4" value="d" >
+        <label for="q4d">D) < url></label>
+        <br>
+
+        <p>5. Melyik attribútum jelenít meg alternatív szöveget egy képnél (< img>), ha az nem töltődik be?</p>
+        <input type="radio" id="q5a" name="q5" value="a" >
+        <label for="q5a">A) title</label>
+        <input type="radio" id="q5b" name="q5" value="b" >
+        <label for="q5b">B) src</label>
+        <input type="radio" id="q5c" name="q5" value="c" >
+        <label for="q5c">C) description</label>
+        <input type="radio" id="q5d" name="q5" value="d" >
+        <label for="q5d">D) alt</label>
+        <br>
+
+        <p>6. Melyik címke hoz létre számozott (rendezett) listát?</p>
+        <input type="radio" id="q6a" name="q6" value="a" >
+        <label for="q6a">A) < ul></label>
+        <input type="radio" id="q6b" name="q6" value="b" >
+        <label for="q6b">B) < ol></label>
+        <input type="radio" id="q5c" name="q6" value="c" >
+        <label for="q6c">C) < li></label>
+        <input type="radio" id="q6d" name="q6" value="d" >
+        <label for="q6d">D) < dl></label>       
+        <br>
+
+        <p>7. Mi a szerepe a < th> elemnek egy HTML táblázatban?</p>
+        <input type="radio" id="q7a" name="q7" value="a" >
+        <label for="q7a">A) Táblázatsor létrehozása</label>
+        <input type="radio" id="q7b" name="q7" value="b" >
+        <label for="q7b">B) Fejléccella meghatározása</label>
+        <input type="radio" id="q7c" name="q7" value="c" >
+        <label for="q7c">C) Általános adatcella létrehozása</label>
+        <input type="radio" id="q7d" name="q7" value="d" >
+        <label for="q7d">D) Táblázat láblécének jelölése</label>
+        <br>
+
+        <p>8. Melyik type értékkel érhetjük el egy < input> mezőnél, hogy a beírt karakterek rejtve jelenjenek meg?</p>
+        <input type="radio" id="q8a" name="q8" value="a" >
+        <label for="q8a">A) hidden</label>
+        <input type="radio" id="q8b" name="q8" value="b" >
+        <label for="q8b">B) secret</label>
+        <input type="radio" id="q8c" name="q8" value="c" >
+        <label for="q8c">C) password</label>
+        <input type="radio" id="q8d" name="q8" value="d" >
+        <label for="q8d">D) private</label>
+        <br>
+
+        <p>9. Melyik szemantikus HTML5 elem szolgál egy önálló, más környezetben is értelmezhető tartalmi egység (például egy hírcikk vagy blogbejegyzés) jelölésére?</p>
+        <input type="radio" id="q9a" name="q9" value="a" >
+        <label for="q9a">A) < section></label>
+        <input type="radio" id="q9b" name="q9" value="b" >
+        <label for="q9b">B) < div></label>
+        <input type="radio" id="q9c" name="q9" value="c" >
+        <label for="q9c">C) < article></label>
+        <input type="radio" id="q9d" name="q9" value="d" >
+        <label for="q9d">D) < aside></label>
+        <br>
+
+        <p>10. Hogyan nyithatunk meg egy hivatkozást új böngészőlapon az < a> címke segítségével?</p>
+        <input type="radio" id="q10a" name="q10" value="a" >
+        <label for="q10a">A) target="_blank"</label>
+        <input type="radio" id="q10b" name="q10" value="b" >
+        <label for="q10b">B) open="new"</label>
+        <input type="radio" id="q10c" name="q10" value="c" >
+        <label for="q10c">C) target="_new"</label>
+        <input type="radio" id="q10d" name="q10" value="d" >
+        <label for="q10d">D) window="blank"</label>
+        <br>
+
+        <button type="submit">Küldés</button>
+
+        <p id="output"></p>
+    </form>
+
+   
+
+<script>
+    const form = document.getElementById('useform')
+    const output = document.getElementById('output')
+
+    const correctAnswers = {
+      q1: 'a',
+      q2: 'b',
+      q3: 'c',
+      q4: 'c',
+      q5: 'd',
+      q6: 'b',
+      q7: 'b',
+      q8: 'c',
+      q9: 'c',
+      q10: 'a'
+    };
+
+    useform.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(useform);
+        let score = 0;
+        const totalQuestions = Object.keys(correctAnswers).length;
+
+        for (const question in correctAnswers) {
+            const userAnswer = formData.get(question)
+            if (userAnswer === correctAnswers[question]) {
+                score++;
+
+            }
+            if (!formData.get(question)) {
+                output.textContent = 'Kérlek, válaszolj minden kérdésre a beküldés előtt!';
+                output.style.color = '#dc2626';
+                return;
+            }
+        }
+
+        output.style.color = '#111827';
+
+        output.textContent = `Az elért pontszám ${score}/${totalQuestions}`;
+
+    })
+</script>
+
+</body>
+</html>
