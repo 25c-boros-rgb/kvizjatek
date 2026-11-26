@@ -67,7 +67,7 @@ kviz-jatek/
 - Helyes válasz esetén a pontszám növekszik.
 - A ciklus végén a program kiírja az eredményt.
 ## Készítette
- 
-Név: *ide írd a neved*
-Iskola / osztály: *ide írd*
+ - Saint Csaba
+ - Boros Balazs
+
  
