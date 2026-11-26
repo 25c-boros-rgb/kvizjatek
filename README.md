@@ -68,6 +68,5 @@ kviz-jatek/
 - A ciklus végén a program kiírja az eredményt.
 ## Készítette
  
-Név: *ide írd a neved*
-Iskola / osztály: *ide írd*
+
  
